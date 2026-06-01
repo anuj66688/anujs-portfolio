@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  color-scheme: dark;
+  background-color: #050811;
+  color: #e2e8f0;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(5, 8, 17, 0.95);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.6);
+}
+
+/* Custom styles & utilities */
+.font-orbitron {
+  font-family: 'Orbitron', sans-serif;
+}
+
+.font-fira {
+  font-family: 'Fira Code', monospace;
+}
+
+/* Glassmorphism panel */
+.glass-panel {
+  background: rgba(10, 18, 36, 0.45);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid rgba(0, 240, 255, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37),
+              inset 0 0 12px rgba(0, 240, 255, 0.05);
+}
+
+.glass-panel-active {
+  border-color: rgba(0, 240, 255, 0.4);
+  box-shadow: 0 8px 32px 0 rgba(0, 240, 255, 0.1),
+              inset 0 0 20px rgba(0, 240, 255, 0.1);
+}
+
+/* Hologram glow text */
+.text-hologram-cyan {
+  color: #00f0ff;
+  text-shadow: 0 0 4px rgba(0, 240, 255, 0.6),
+               0 0 12px rgba(0, 240, 255, 0.3);
+}
+
+.text-hologram-blue {
+  color: #0066ff;
+  text-shadow: 0 0 4px rgba(0, 102, 255, 0.6),
+               0 0 12px rgba(0, 102, 255, 0.3);
+}
+
+/* Border Glows */
+.border-glow-cyan {
+  border-color: rgba(0, 240, 255, 0.4);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+}
+
+.border-glow-blue {
+  border-color: rgba(0, 102, 255, 0.4);
+  box-shadow: 0 0 10px rgba(0, 102, 255, 0.2);
+}
+
+/* Scanning scanline effect */
+.scanline {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanline::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 240, 255, 0.08) 50%);
+  background-size: 100% 4px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.scanline::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background: rgba(0, 240, 255, 0.2);
+  animation: scan 4s linear infinite;
+  z-index: 3;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  0% {
+    top: -5%;
+  }
+  100% {
+    top: 105%;
+  }
+}
+
+/* Glowing particles in CSS */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+.glow-point {
+  animation: pulse-slow 3s infinite ease-in-out;
+}
+
+/* Digital Grid Background overlay for dashboard screens */
+.dashboard-grid-pattern {
+  background-size: 30px 30px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
+}
+
+/* Hexagon SVG background tile */
+.hexagon-tile {
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cpath fill='%2300f0ff' fill-opacity='0.02' d='M13.99 9.25L0 1.25V17.25L13.99 25.25L28 17.25V1.25L13.99 9.25zM0 33.25L13.99 41.25L28 33.25V49L13.99 41L0 49V33.25z'/%3E%3C/svg%3E");
+}
+
+/* Digital Glitch effect */
+.glitch-text {
+  position: relative;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: #050811;
+}
+
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -1px 0 #ff00c1;
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -2px;
+  text-shadow: -1px 0 #00ffff, 0 1px #00ffff;
+  clip: rect(85px, 450px, 140px, 0);
+  animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(15px, 9999px, 66px, 0); }
+  10% { clip: rect(34px, 9999px, 55px, 0); }
+  20% { clip: rect(98px, 9999px, 13px, 0); }
+  30% { clip: rect(54px, 9999px, 33px, 0); }
+  40% { clip: rect(12px, 9999px, 87px, 0); }
+  50% { clip: rect(74px, 9999px, 20px, 0); }
+  60% { clip: rect(3px, 9999px, 98px, 0); }
+  70% { clip: rect(43px, 9999px, 5px, 0); }
+  80% { clip: rect(65px, 9999px, 83px, 0); }
+  90% { clip: rect(10px, 9999px, 54px, 0); }
+  100% { clip: rect(80px, 9999px, 43px, 0); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip: rect(76px, 9999px, 116px, 0); }
+  11% { clip: rect(5px, 9999px, 32px, 0); }
+  22% { clip: rect(90px, 9999px, 98px, 0); }
+  33% { clip: rect(40px, 9999px, 2px, 0); }
+  44% { clip: rect(62px, 9999px, 78px, 0); }
+  55% { clip: rect(15px, 9999px, 45px, 0); }
+  66% { clip: rect(88px, 9999px, 12px, 0); }
+  77% { clip: rect(33px, 9999px, 67px, 0); }
+  88% { clip: rect(54px, 9999px, 23px, 0); }
+  100% { clip: rect(10px, 9999px, 85px, 0); }
+}
